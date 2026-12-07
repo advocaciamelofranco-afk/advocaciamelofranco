@@ -195,3 +195,26 @@ img{max-width:100%;display:block}
 .tabela th{background:var(--verde);color:#fff;font-weight:600}
 .tabela tbody tr:nth-child(even){background:var(--suave)}
 .hero h1.h1-nome{max-width:19ch;font-size:clamp(2.2rem,4.8vw,3.9rem)}
+/* calculadora */
+.calc{background:var(--suave);border:1px solid var(--borda);padding:28px;display:grid;gap:22px;margin:0 0 28px}
+.calc fieldset{border:0;padding:0;margin:0;display:grid;gap:14px}
+.calc legend{font-family:var(--serif);font-weight:700;font-size:1.2rem;color:var(--verde);margin-bottom:10px;padding:0}
+.calc label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
+.calc small{font-weight:400;color:var(--cinza);font-size:.85rem;line-height:1.5}
+.calc input,.calc select{font:inherit;font-size:1rem;padding:.65em .8em;border:1px solid #c9d1cd;border-radius:var(--raio);background:#fff;width:100%}
+.calc input:focus,.calc select:focus{outline:2px solid var(--dourado);outline-offset:1px}
+.calc-linha3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.calc .calc-check{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.calc .calc-check input{width:20px;height:20px;margin-top:5px;flex:none}
+.calc .btn{justify-content:center}
+.calc-res{background:var(--creme);border:1px solid var(--borda);border-left:3px solid var(--dourado);padding:24px 26px;margin:0 0 36px;scroll-margin-top:96px}
+.calc-res .resposta-tit{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--dourado-esc);margin:0 0 8px}
+.calc-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.calc-card{background:#fff;border:1px solid var(--borda);padding:16px;display:grid;gap:4px}
+.calc-card span{font-size:.82rem;color:var(--cinza);font-weight:600}
+.calc-card strong{font-family:var(--serif);font-size:1.6rem;color:var(--verde);line-height:1.2}
+.calc-card small{font-size:.82rem;color:var(--cinza);line-height:1.4}
+.calc-notas{font-size:.92rem;color:#3d4843;padding-left:1.2em;margin:0 0 18px}
+.destaque-calc{background:var(--verde);color:#fff;padding:22px 26px;margin:0 0 32px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.destaque-calc p{margin:0;color:#fff}
+@media (max-width:700px){.calc{padding:20px}.calc-cards{grid-template-columns:1fr}.calc-linha3{gap:8px}}

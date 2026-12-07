@@ -14,6 +14,7 @@
 - [Calculadora de progressão de regime](https://advocaciamelofranco.com.br/calculadora-de-progressao-de-regime/): calcula a data prevista para o semiaberto e o aberto pelas frações do art. 112 da LEP
 - [Calculadora de livramento condicional](https://advocaciamelofranco.com.br/calculadora-de-livramento-condicional/): data prevista pelas frações do art. 83 do Código Penal
 - [Verificador de indulto](https://advocaciamelofranco.com.br/verificador-de-indulto/): verifica se há direito ao indulto ou à comutação pelo último decreto
+- [Calculadora de rescisão trabalhista](https://advocaciamelofranco.com.br/calculadora-de-rescisao-trabalhista/): estimativa das verbas rescisórias, enviada pelo WhatsApp do escritório
 
 ## Execução penal
 - [Indulto de Natal: quem tem direito e como pedir](https://advocaciamelofranco.com.br/blog/indulto-de-natal-quem-tem-direito-e-como-pedir/)

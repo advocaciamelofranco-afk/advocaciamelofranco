@@ -218,3 +218,15 @@ img{max-width:100%;display:block}
 .destaque-calc{background:var(--verde);color:#fff;padding:22px 26px;margin:0 0 32px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .destaque-calc p{margin:0;color:#fff}
 @media (max-width:700px){.calc{padding:20px}.calc-cards{grid-template-columns:1fr}.calc-linha3{gap:8px}}
+/* barra lateral direita */
+.so-mobile{display:none}
+.barra-lateral{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:60;background:var(--verde);border-radius:6px 0 0 6px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:6px 0}
+.barra-lateral ul{list-style:none;margin:0;padding:0}
+.barra-lateral li{position:relative}
+.barra-lateral a{display:flex;align-items:center;justify-content:center;width:52px;height:52px;color:#fff;text-decoration:none}
+.barra-lateral a:hover,.barra-lateral a:focus-visible{background:var(--verde-esc);color:var(--dourado)}
+.barra-lateral li+li a{border-top:1px solid rgba(255,255,255,.12)}
+.barra-lateral span{position:absolute;right:100%;top:50%;transform:translate(8px,-50%);background:var(--verde-esc);color:#fff;font-size:.85rem;font-weight:600;white-space:nowrap;padding:.45em .9em;border-radius:4px 0 0 4px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+.barra-lateral a:hover span,.barra-lateral a:focus-visible span{opacity:1;transform:translate(0,-50%)}
+.barra-lateral a[href*="calculadora"]{color:var(--dourado)}
+@media (max-width:860px){.barra-lateral{display:none}.so-mobile{display:list-item}}

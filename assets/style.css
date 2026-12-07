@@ -230,3 +230,8 @@ img{max-width:100%;display:block}
 .barra-lateral a:hover span,.barra-lateral a:focus-visible span{opacity:1;transform:translate(0,-50%)}
 .barra-lateral a[href*="calculadora"]{color:var(--dourado)}
 @media (max-width:860px){.barra-lateral{display:none}.so-mobile{display:list-item}}
+.calc-veredito{margin:0 0 12px}
+.calc-veredito.v-sim{border-left:4px solid #1f8a4c;padding-left:14px}
+.calc-veredito.v-talvez{border-left:4px solid var(--dourado);padding-left:14px}
+.calc-veredito.v-nao{border-left:4px solid #b3261e;padding-left:14px}
+.calc-cards[hidden],.calc-card[hidden]{display:none}

@@ -243,3 +243,7 @@ img{max-width:100%;display:block}
 .rc-tab td:last-child{text-align:right;white-space:nowrap}
 .rc-tab tr.tot td{font-weight:700;border-top:2px solid var(--verde)}
 @media (max-width:700px){.calc-linha2{grid-template-columns:1fr}}
+.lista-respostas{list-style:none;padding:0;margin:0 0 32px}
+.lista-respostas li{border-bottom:1px solid var(--borda)}
+.lista-respostas a{display:block;padding:14px 0;color:var(--verde);font-weight:600;text-decoration:none;line-height:1.45}
+.lista-respostas a:hover{color:var(--dourado-esc);text-decoration:underline}

@@ -250,3 +250,37 @@ img{max-width:100%;display:block}
 .resposta-curta .resposta-pergunta{font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--verde);margin:0 0 10px;line-height:1.35}
 .duvidas h3{font-size:1.08rem;margin:22px 0 6px;color:var(--verde)}
 .duvidas p{margin:0 0 6px}
+/* assistente de atendimento */
+.assist{background:#fff;border:1px solid var(--borda);box-shadow:0 10px 30px rgba(22,33,29,.08);padding:28px;margin:0 0 36px;scroll-margin-top:96px}
+.as-barra{height:4px;background:var(--suave);margin:-28px -28px 24px}
+.as-barra span{display:block;height:100%;width:0;background:var(--dourado);transition:width .3s}
+.as-area{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--dourado-esc);margin:0 0 6px}
+.as-tit{font-family:var(--serif);font-weight:700;font-size:1.45rem;color:var(--verde);margin:0 0 18px;line-height:1.3}
+.as-opcoes{display:grid;gap:10px;margin-bottom:16px}
+.as-grade{grid-template-columns:repeat(2,1fr)}
+.as-op{font:inherit;text-align:left;background:var(--suave);border:1px solid var(--borda);padding:14px 16px;cursor:pointer;color:var(--verde);font-weight:600;line-height:1.4;border-radius:var(--raio);transition:border-color .15s,background .15s}
+.as-op:hover,.as-op:focus-visible{border-color:var(--dourado);background:var(--creme);outline:none}
+.as-voltar{font:inherit;background:none;border:0;color:var(--cinza);cursor:pointer;padding:8px 0;font-size:.95rem}
+.as-voltar:hover{color:var(--verde)}
+.as-campo{display:grid;gap:6px;font-weight:600;font-size:.95rem;margin-bottom:14px}
+.as-campo input,.as-campo select,.as-campo textarea{font:inherit;font-size:1rem;padding:.65em .8em;border:1px solid #c9d1cd;border-radius:var(--raio);background:#fff;width:100%}
+.as-linha{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.as-nota{font-size:.85rem;color:var(--cinza);line-height:1.5;margin:6px 0 14px}
+.as-sub{font-weight:700;color:var(--verde);margin:20px 0 6px}
+.as-lista li{margin-bottom:10px}
+.as-docs,.as-links{margin:0 0 6px}
+.as-envio{background:var(--creme);border-left:3px solid var(--dourado);padding:16px 18px;margin:22px 0 8px}
+.as-envio p{margin:0 0 12px}
+/* problemas na home */
+.problemas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.problema{display:block;background:#fff;border:1px solid var(--borda);padding:20px;text-decoration:none;color:var(--verde);transition:border-color .15s,transform .15s}
+.problema:hover{border-color:var(--dourado);transform:translateY(-2px)}
+.problema strong{display:block;font-family:var(--serif);font-size:1.12rem;margin-bottom:6px}
+.problema span{font-size:.9rem;color:var(--cinza);line-height:1.45}
+@media (max-width:900px){.problemas{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.as-grade,.as-linha,.problemas{grid-template-columns:1fr}.assist{padding:20px}.as-barra{margin:-20px -20px 20px}}
+.secao-sub{max-width:62ch;color:var(--cinza);margin:8px 0 0}
+.radar-item{border-bottom:1px solid var(--borda);padding:22px 0}
+.radar-meta{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--dourado-esc);margin:0 0 6px}
+.radar-item h2{font-size:1.3rem;margin:0 0 8px}
+.radar-item p{margin:0 0 8px}

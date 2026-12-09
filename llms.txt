@@ -32,6 +32,8 @@
 - [Quando a reforma tributária começa a valer de verdade?](https://advocaciamelofranco.com.br/respostas/quando-a-reforma-tributaria-comeca-a-valer/): A reforma tributária do consumo (Emenda Constitucional 132/2023 e Lei Complementar 214/2025) começou em 2026 com uma fase de teste: a CBS (federal) aparece com alíquota de 0,9% e o IBS (estadual e municipal) com 0,1%, compensáveis com PIS e Cofins. Em 2027, a CBS substitui o PIS e a Cofins. Entre 2029 e 2032, o IBS substitui gradualmente o ICMS e o ISS, e em 2033 o novo sistema passa a valer integralmente.
 
 ## Ferramentas
+- [Atendimento online](https://advocaciamelofranco.com.br/atendimento/): assistente que identifica o problema jurídico, dá orientações gerais e a lista de documentos, e envia o resumo ao advogado pelo WhatsApp
+- [Radar jurídico](https://advocaciamelofranco.com.br/radar-juridico/): novidades em leis e decisões que afetam os direitos de cidadãos e empresas
 - [Calculadora de progressão de regime](https://advocaciamelofranco.com.br/calculadora-de-progressao-de-regime/): calcula a data prevista para o semiaberto e o aberto pelas frações do art. 112 da LEP
 - [Calculadora de livramento condicional](https://advocaciamelofranco.com.br/calculadora-de-livramento-condicional/): data prevista pelas frações do art. 83 do Código Penal
 - [Verificador de indulto](https://advocaciamelofranco.com.br/verificador-de-indulto/): verifica se há direito ao indulto ou à comutação pelo último decreto

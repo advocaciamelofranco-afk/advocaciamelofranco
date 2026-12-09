@@ -247,3 +247,6 @@ img{max-width:100%;display:block}
 .lista-respostas li{border-bottom:1px solid var(--borda)}
 .lista-respostas a{display:block;padding:14px 0;color:var(--verde);font-weight:600;text-decoration:none;line-height:1.45}
 .lista-respostas a:hover{color:var(--dourado-esc);text-decoration:underline}
+.resposta-curta .resposta-pergunta{font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--verde);margin:0 0 10px;line-height:1.35}
+.duvidas h3{font-size:1.08rem;margin:22px 0 6px;color:var(--verde)}
+.duvidas p{margin:0 0 6px}

@@ -284,3 +284,6 @@ img{max-width:100%;display:block}
 .radar-meta{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--dourado-esc);margin:0 0 6px}
 .radar-item h2{font-size:1.3rem;margin:0 0 8px}
 .radar-item p{margin:0 0 8px}
+article table{width:100%;border-collapse:collapse;margin:1.2em 0;font-size:1rem}
+article th,article td{border:1px solid #d9dee5;padding:.6em .8em;text-align:left;vertical-align:top}
+article thead th{background:#f3f5f8}

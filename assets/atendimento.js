@@ -104,7 +104,7 @@
     var h='<div><p class="as-tit">Com o que você precisa de ajuda?</p><div class="as-opcoes as-grade">';
     Object.keys(P).forEach(function(k){h+='<button type="button" class="as-op" data-p="'+k+'">'+P[k].t+'</button>';});
     passo.innerHTML='';passo.appendChild(el(h+'</div></div>'));
-    passo.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){est.p=b.dataset.p;pergunta(0);topo();};});
+    passo.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){est.p=b.dataset.p;try{gtag('event','assistente_iniciado',{problema:est.p});}catch(e){}pergunta(0);topo();};});
   }
   function total(){return P[est.p].qs.length+2;}
   function pergunta(i){
@@ -151,10 +151,10 @@
     if(r.cidade)linhas.push('Cidade: '+r.cidade);
     linhas.push('Melhor horário: '+r.hora);
     var a=passo.querySelector('.as-wa');a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(linhas.join('\n'));
-    a.addEventListener('click',function(){try{gtag('event','clique_whatsapp',{origem:'assistente',area:c.area});gtag('event','conversion',{send_to:'AW-715325398/EM_1CND57eIcENb_i9UC'});}catch(e){}try{fbq('track','Lead');}catch(e){}});
+    a.addEventListener('click',function(){if(window.BFTrack)BFTrack.lead('assistente',BFTrack.normArea(c.area),{problema:est.p});});
     passo.querySelector('.as-voltar').onclick=function(){inicio();topo();};
-    try{gtag('event','assistente_concluido',{area:c.area});}catch(e){}
+    try{gtag('event','assistente_concluido',{area:window.BFTrack?BFTrack.normArea(c.area):c.area,problema:est.p});}catch(e){}
   }
   var ini=new URLSearchParams(location.search).get('p');
-  if(ini&&P[ini]){est.p=ini;pergunta(0);}else inicio();
+  if(ini&&P[ini]){est.p=ini;try{gtag('event','assistente_iniciado',{problema:ini});}catch(e){}pergunta(0);}else inicio();
 })();

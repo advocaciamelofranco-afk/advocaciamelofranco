@@ -22,8 +22,7 @@
       '\nSalário: R$ '+sal.toFixed(2).replace('.',',')+'\nAdmissão: '+br(adm)+'\nÚltimo dia: '+br(dem)+'\nMotivo: '+NOMES[o.tipo]+
       '\nFérias vencidas: '+o.venc+(fg?'\nSaldo FGTS: R$ '+fg.toFixed(2).replace('.',','):'')+'\nCódigo: '+cod(o);
     try{gtag('event','calculadora_rescisao',{tipo:o.tipo});}catch(e){}
-    try{gtag('event','conversion',{send_to:'AW-715325398/EM_1CND57eIcENb_i9UC'});gtag('event','clique_whatsapp');}catch(e){}
-    try{fbq('track','Lead');}catch(e){}
+    if(window.BFTrack)BFTrack.lead('calculadora_rescisao','Trabalhista',{tipo_rescisao:o.tipo});
     window.open('https://wa.me/5508005510109?text='+encodeURIComponent(msg),'_blank','noopener');
     f.querySelector('.calc-ok').hidden=false;
   });

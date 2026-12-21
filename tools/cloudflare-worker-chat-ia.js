@@ -125,24 +125,46 @@ function extrairTexto(r) {
   return "";
 }
 
+async function chamarGemini(env, modelo, corpo, ms) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), ms);
+  try {
+    return await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+      body: JSON.stringify(corpo),
+      signal: ctl.signal,
+    });
+  } finally {
+    clearTimeout(t);
+  }
+}
+
 async function perguntarGemini(env, sistema, historico, maxTokens) {
   const contents = historico.map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }));
+  const base = {
+    systemInstruction: { parts: [{ text: sistema }] },
+    contents,
+    generationConfig: { temperature: 0.4, maxOutputTokens: 4096 },
+  };
+  const inicio = Date.now();
   for (const modelo of MODELOS_GEMINI) {
+    const restante = 25000 - (Date.now() - inicio);
+    if (restante < 3000) break;
     try {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: sistema }] },
-          contents,
-          generationConfig: { temperature: 0.4, maxOutputTokens: Math.max(2048, maxTokens * 3) },
-        }),
-      });
-      if (!r.ok) { console.log("Gemini " + modelo + " HTTP " + r.status); continue; }
+      // 1ª tentativa: raciocínio curto (mais rápido); se o modelo não aceitar, tenta sem
+      let corpo = { ...base, generationConfig: { ...base.generationConfig, thinkingConfig: { thinkingLevel: "low" } } };
+      let r = await chamarGemini(env, modelo, corpo, restante);
+      if (r.status === 400) {
+        console.log("Gemini " + modelo + " 400 com thinkingLevel: " + (await r.text()).slice(0, 200));
+        r = await chamarGemini(env, modelo, base, 25000 - (Date.now() - inicio));
+      }
+      if (!r.ok) { console.log("Gemini " + modelo + " HTTP " + r.status + ": " + (await r.text()).slice(0, 200)); continue; }
       const d = await r.json();
       const partes = (((d.candidates || [])[0] || {}).content || {}).parts || [];
       const texto = partes.filter(p => !p.thought).map(p => p.text || "").join("").trim();
       if (texto) return { texto, motor: modelo };
+      console.log("Gemini " + modelo + " sem texto: " + JSON.stringify(d).slice(0, 200));
     } catch (e) {
       console.log("Gemini " + modelo + " falhou: " + e);
     }

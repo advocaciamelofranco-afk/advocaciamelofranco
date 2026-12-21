@@ -12,7 +12,16 @@ const ORIGENS_PERMITIDAS = [
   "http://127.0.0.1:5500",
 ];
 
-// Modelos (se o primeiro falhar, tenta o segundo)
+// Gemini (Google) — usado quando a chave GEMINI_API_KEY está configurada no Worker.
+// Tenta na ordem; se todos falharem (cota, erro), usa os modelos da Cloudflare abaixo.
+const MODELOS_GEMINI = [
+  "gemini-flash-latest",
+  "gemini-3.7-flash",
+  "gemini-3.5-flash",
+  "gemini-3.5-flash-lite",
+];
+
+// Modelos da Cloudflare (reserva gratuita)
 const MODELOS = [
   "@cf/meta/llama-3.1-8b-instruct-fast",
   "@cf/meta/llama-3.2-3b-instruct",
@@ -116,6 +125,31 @@ function extrairTexto(r) {
   return "";
 }
 
+async function perguntarGemini(env, sistema, historico, maxTokens) {
+  const contents = historico.map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }));
+  for (const modelo of MODELOS_GEMINI) {
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: sistema }] },
+          contents,
+          generationConfig: { temperature: 0.4, maxOutputTokens: Math.max(2048, maxTokens * 3) },
+        }),
+      });
+      if (!r.ok) { console.log("Gemini " + modelo + " HTTP " + r.status); continue; }
+      const d = await r.json();
+      const partes = (((d.candidates || [])[0] || {}).content || {}).parts || [];
+      const texto = partes.filter(p => !p.thought).map(p => p.text || "").join("").trim();
+      if (texto) return { texto, motor: modelo };
+    } catch (e) {
+      console.log("Gemini " + modelo + " falhou: " + e);
+    }
+  }
+  return null;
+}
+
 export default {
   async fetch(request, env) {
     const origem = request.headers.get("Origin") || "";
@@ -172,11 +206,19 @@ export default {
       mensagens = [{ role: "system", content: INSTRUCOES }, ...historico];
     }
 
+    const sistema = mensagens[0].content;
+    const conversa = mensagens.slice(1);
+
+    if (env.GEMINI_API_KEY) {
+      const g = await perguntarGemini(env, sistema, conversa, maxTokens);
+      if (g) return json({ resposta: g.texto, motor: g.motor }, 200, origem);
+    }
+
     for (const modelo of MODELOS) {
       try {
         const r = await env.AI.run(modelo, { messages: mensagens, max_tokens: maxTokens, temperature: 0.4 });
         const texto = extrairTexto(r).trim();
-        if (texto) return json({ resposta: texto }, 200, origem);
+        if (texto) return json({ resposta: texto, motor: modelo }, 200, origem);
       } catch (e) {
         console.log("Falha no modelo " + modelo + ": " + e);
       }

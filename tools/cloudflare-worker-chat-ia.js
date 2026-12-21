@@ -15,10 +15,10 @@ const ORIGENS_PERMITIDAS = [
 // Gemini (Google) — usado quando a chave GEMINI_API_KEY está configurada no Worker.
 // Tenta na ordem; se todos falharem (cota, erro), usa os modelos da Cloudflare abaixo.
 const MODELOS_GEMINI = [
+  "gemini-3.5-flash-lite",   // rápido e estável no plano gratuito
+  "gemini-3.1-flash-lite",
+  "gemini-3.5-flash",        // mais forte, mas às vezes sobrecarregado (503)
   "gemini-flash-latest",
-  "gemini-3.7-flash",
-  "gemini-3.5-flash",
-  "gemini-3.5-flash-lite",
 ];
 
 // Modelos da Cloudflare (reserva gratuita)
@@ -149,7 +149,7 @@ async function perguntarGemini(env, sistema, historico, maxTokens) {
   };
   const inicio = Date.now();
   for (const modelo of MODELOS_GEMINI) {
-    const restante = 25000 - (Date.now() - inicio);
+    const restante = Math.min(15000, 28000 - (Date.now() - inicio));
     if (restante < 3000) break;
     try {
       // 1ª tentativa: raciocínio curto (mais rápido); se o modelo não aceitar, tenta sem
@@ -157,7 +157,7 @@ async function perguntarGemini(env, sistema, historico, maxTokens) {
       let r = await chamarGemini(env, modelo, corpo, restante);
       if (r.status === 400) {
         console.log("Gemini " + modelo + " 400 com thinkingLevel: " + (await r.text()).slice(0, 200));
-        r = await chamarGemini(env, modelo, base, 25000 - (Date.now() - inicio));
+        r = await chamarGemini(env, modelo, base, Math.min(15000, 28000 - (Date.now() - inicio)));
       }
       if (!r.ok) { console.log("Gemini " + modelo + " HTTP " + r.status + ": " + (await r.text()).slice(0, 200)); continue; }
       const d = await r.json();

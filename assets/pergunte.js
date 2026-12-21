@@ -1,4 +1,4 @@
-/* Página /pergunte/ — busca no conteúdo do site + resumo com IA
+/* Página /pergunte/ — IA que responde qualquer dúvida (conversa) + conteúdos do site relacionados
    Índice: /assets/busca.json (gerado por tools/gerar_indice_busca.py)
    IA: Cloudflare Worker chat-ia, modo "busca" */
 (function () {
@@ -104,31 +104,47 @@
     ctaWa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
   }
 
-  var pedidoAtual = 0;
-  function perguntarIA(consulta, res) {
-    var id = ++pedidoAtual;
+  var historico = [];
+  var enviando = false;
+
+  function rolarAte(e) { try { e.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} }
+
+  function conversar(consulta, res) {
+    enviando = true;
     caixaIA.hidden = false;
-    caixaIA.innerHTML = '';
-    caixaIA.appendChild(el('p', 'pg-ia-tit', 'Resumo das respostas do site'));
-    var corpo = el('div', 'pg-ia-texto', 'Lendo os conteúdos e preparando um resumo…');
-    caixaIA.appendChild(corpo);
+    if (!caixaIA.querySelector('.pg-ia-tit')) caixaIA.appendChild(el('p', 'pg-ia-tit', 'Resposta da inteligência artificial'));
+    var bloco = el('div', 'pg-troca');
+    bloco.appendChild(el('p', 'pg-pergunta', consulta));
+    var corpo = el('div', 'pg-ia-texto', 'Pensando na resposta…');
+    bloco.appendChild(corpo);
+    caixaIA.appendChild(bloco);
+    if (historico.length) rolarAte(bloco);
+    historico.push({ role: 'user', content: consulta });
     var fontes = res.slice(0, 3).map(function (r) { return { t: r.it.t, x: r.it.x || r.it.d }; });
     fetch(URL_WORKER, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ modo: 'busca', pergunta: consulta, fontes: fontes })
+      body: JSON.stringify({ modo: 'livre', mensagens: historico.slice(-8), fontes: fontes })
     }).then(function (r) { return r.json(); }).then(function (d) {
-      if (id !== pedidoAtual) return;
-      corpo.textContent = (d && d.resposta) || 'Não foi possível gerar o resumo agora. Veja os conteúdos abaixo.';
-      caixaIA.appendChild(el('p', 'pg-ia-nota', 'Resumo automático gerado por inteligência artificial a partir dos conteúdos do site. Confira sempre o texto completo.'));
+      var txt = (d && d.resposta) || 'Não consegui responder agora. Tente de novo em instantes ou fale com o advogado pelo WhatsApp.';
+      corpo.textContent = txt;
+      historico.push({ role: 'assistant', content: txt });
     }).catch(function () {
-      if (id !== pedidoAtual) return;
-      corpo.textContent = 'Não foi possível gerar o resumo agora. Veja os conteúdos encontrados abaixo.';
+      corpo.textContent = 'Tive um problema de conexão. Tente de novo em instantes ou fale com o advogado pelo WhatsApp.';
+      historico.pop();
+    }).then(function () {
+      enviando = false;
+      var nota = caixaIA.querySelector('.pg-ia-nota');
+      if (nota) nota.remove();
+      caixaIA.appendChild(el('p', 'pg-ia-nota', 'Resposta gerada por inteligência artificial: pode conter erros e não substitui a análise do advogado. Confira os conteúdos do site abaixo.'));
+      campo.placeholder = 'Faça outra pergunta ou peça mais detalhes…';
+      campo.focus();
     });
   }
 
   var espera;
   campo.addEventListener('input', function () {
+    if (historico.length) return; // durante a conversa, não troca a lista a cada tecla
     clearTimeout(espera);
     espera = setTimeout(function () {
       carregando.then(function () { mostrarResultados(buscar(campo.value), campo.value); });
@@ -137,21 +153,16 @@
 
   function pesquisar(consulta) {
     consulta = consulta.trim();
-    if (consulta.length < 3) return;
+    if (consulta.length < 3 || enviando) return;
+    campo.value = '';
     carregando.then(function () {
       var res = buscar(consulta);
       mostrarResultados(res, consulta);
+      if (!res.length) info.textContent = 'O site ainda não tem um conteúdo específico sobre isso.';
       atualizarWa(consulta);
-      if (res.length) {
-        perguntarIA(consulta, res);
-      } else {
-        caixaIA.hidden = false;
-        caixaIA.innerHTML = '';
-        caixaIA.appendChild(el('p', 'pg-ia-tit', 'Ainda não temos um conteúdo sobre isso'));
-        caixaIA.appendChild(el('div', 'pg-ia-texto', 'Tente outras palavras ou conte a sua situação ao advogado pelo WhatsApp.'));
-      }
+      conversar(consulta, res);
       try { gtag('event', 'busca_site', { resultados: res.length, pagina: '/pergunte/' }); } catch (e) {}
-      try { history.replaceState(null, '', '/pergunte/?q=' + encodeURIComponent(consulta)); } catch (e) {}
+      if (historico.length <= 1) { try { history.replaceState(null, '', '/pergunte/?q=' + encodeURIComponent(consulta)); } catch (e) {} }
     });
   }
 
@@ -166,5 +177,5 @@
   });
 
   var q = new URLSearchParams(location.search).get('q');
-  if (q) { campo.value = q; pesquisar(q); }
+  if (q) pesquisar(q);
 })();

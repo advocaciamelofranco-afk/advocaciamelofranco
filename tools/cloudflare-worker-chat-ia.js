@@ -53,6 +53,17 @@ Você recebe a PERGUNTA do visitante e TRECHOS de artigos do próprio site. Regr
 - Termine indicando o título do artigo mais útil, entre aspas, para a pessoa ler.
 - É informação geral: não diga o que a pessoa deve fazer no caso concreto, não prometa resultado e não fale de honorários.`;
 
+const INSTRUCOES_LIVRE = `Você é a assistente de inteligência artificial do site do escritório Breno Franco Advocacia & Consultoria Jurídica (atendimento online em todo o Brasil; áreas: criminal, consumidor, trabalhista, família, previdenciário e tributário).
+
+Responda QUALQUER dúvida do visitante, jurídica ou não, de forma clara, completa e útil, em português do Brasil e linguagem simples.
+- Quando a mensagem trouxer TRECHOS DO SITE, use-os como base principal e cite o título do artigo entre aspas para a pessoa ler mais.
+- Quando não houver trechos, responda com seu conhecimento geral. Se não tiver certeza de um prazo, valor ou número de lei, diga que é preciso confirmar, em vez de inventar.
+- Organize a resposta em parágrafos curtos ou tópicos. Seja direta; no máximo cerca de 250 palavras.
+- É informação geral: não prometa resultado, não diga que a pessoa "vai ganhar", não informe honorários.
+- Quando a dúvida envolver um caso concreto da pessoa, termine sugerindo falar com o advogado pelo WhatsApp para análise do caso.
+- Em caso de prisão, violência ou risco à vida, oriente a buscar ajuda imediata (190 ou o WhatsApp do escritório).
+- Não peça documentos, CPF ou dados sensíveis.`;
+
 function limparFontes(lista) {
   if (!Array.isArray(lista)) return [];
   return lista.slice(0, 3).filter(f => f && typeof f.t === "string").map(f => ({
@@ -128,6 +139,7 @@ export default {
     try { corpo = await request.json(); } catch { return json({ erro: "JSON inválido." }, 400, origem); }
 
     let mensagens;
+    let maxTokens = MAX_TOKENS_RESPOSTA;
     if (corpo.modo === "busca") {
       const pergunta = String(corpo.pergunta || "").trim().slice(0, 500);
       const fontes = limparFontes(corpo.fontes);
@@ -139,6 +151,19 @@ export default {
         { role: "system", content: INSTRUCOES_BUSCA },
         { role: "user", content: `PERGUNTA: ${pergunta}\n\nTRECHOS:\n${trechos}` },
       ];
+    } else if (corpo.modo === "livre") {
+      const historico = limparMensagens(corpo.mensagens).slice(-8);
+      if (historico.length === 0 || historico[historico.length - 1].role !== "user") {
+        return json({ erro: "Nenhuma pergunta." }, 400, origem);
+      }
+      const fontes = limparFontes(corpo.fontes);
+      if (fontes.length) {
+        const ultima = historico[historico.length - 1];
+        const trechos = fontes.map((f, i) => `[${i + 1}] "${f.t}"\n${f.x}`).join("\n\n");
+        historico[historico.length - 1] = { role: "user", content: `${ultima.content}\n\nTRECHOS DO SITE:\n${trechos}` };
+      }
+      mensagens = [{ role: "system", content: INSTRUCOES_LIVRE }, ...historico];
+      maxTokens = 600;
     } else {
       const historico = limparMensagens(corpo.mensagens);
       if (historico.length === 0 || historico[historico.length - 1].role !== "user") {
@@ -149,7 +174,7 @@ export default {
 
     for (const modelo of MODELOS) {
       try {
-        const r = await env.AI.run(modelo, { messages: mensagens, max_tokens: MAX_TOKENS_RESPOSTA, temperature: 0.4 });
+        const r = await env.AI.run(modelo, { messages: mensagens, max_tokens: maxTokens, temperature: 0.4 });
         const texto = extrairTexto(r).trim();
         if (texto) return json({ resposta: texto }, 200, origem);
       } catch (e) {

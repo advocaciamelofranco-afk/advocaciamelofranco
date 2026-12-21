@@ -104,7 +104,3 @@
   });
 })();
 
-/* ===== Assistente virtual (chat com IA) — código em /assets/chat-ia.js ===== */
-(function(){
-  var s=document.createElement('script');s.src='/assets/chat-ia.js';s.defer=true;document.body.appendChild(s);
-})();

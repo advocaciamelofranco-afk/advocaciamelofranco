@@ -287,3 +287,24 @@ img{max-width:100%;display:block}
 article table{width:100%;border-collapse:collapse;margin:1.2em 0;font-size:1rem}
 article th,article td{border:1px solid #d9dee5;padding:.6em .8em;text-align:left;vertical-align:top}
 article thead th{background:#f3f5f8}
+/* ===== Página /pergunte/ (busca + resumo com IA) ===== */
+.pergunte{background:var(--suave);border:1px solid var(--borda);padding:24px;margin-bottom:36px}
+.pg-rotulo{display:block;font-family:var(--serif);font-weight:700;font-size:1.3rem;color:var(--verde);margin-bottom:12px}
+.pg-linha{display:flex;gap:10px;flex-wrap:wrap}
+.pg-campo{flex:1 1 260px;min-height:50px;padding:0 16px;border:1px solid var(--borda);border-radius:var(--raio);font:inherit;font-size:1.05rem;background:#fff;color:var(--texto)}
+.pg-campo:focus{outline:2px solid var(--dourado);outline-offset:1px}
+.pg-botao{min-height:50px}
+.pg-sugestoes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:.9rem;color:var(--cinza)}
+.pg-sugestao{background:#fff;border:1px solid var(--borda);border-radius:40px;padding:6px 12px;font:inherit;font-size:.85rem;color:var(--verde);cursor:pointer}
+.pg-sugestao:hover{border-color:var(--dourado)}
+.pg-ia{background:#fff;border-left:3px solid var(--dourado);padding:18px 20px;margin-top:22px}
+.pg-ia-tit{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--dourado-esc);margin:0 0 8px}
+.pg-ia-texto{white-space:pre-line;line-height:1.6}
+.pg-ia-nota{font-size:.8rem;color:var(--cinza);margin:12px 0 0}
+.pg-info{font-size:.9rem;color:var(--cinza);margin:20px 0 8px}
+.pg-resultados{list-style:none;padding:0;margin:0}
+.pg-item{background:#fff;border:1px solid var(--borda);padding:14px 16px;margin-bottom:10px}
+.pg-meta{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--dourado-esc);font-weight:700;margin:0 0 4px}
+.pg-link{font-weight:700;color:var(--verde);text-decoration:none;font-size:1.05rem}
+.pg-link:hover{text-decoration:underline}
+.pg-desc{margin:6px 0 0;font-size:.92rem;color:var(--cinza)}

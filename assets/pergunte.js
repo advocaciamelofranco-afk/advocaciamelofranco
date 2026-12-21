@@ -104,6 +104,13 @@
     ctaWa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
   }
 
+  function formatar(texto) {
+    var esc = texto.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return esc.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/^\s*[\*\-]\s+/gm, '• ')
+      .replace(/^#{1,4}\s*/gm, '');
+  }
+
   var historico = [];
   var enviando = false;
 
@@ -127,7 +134,7 @@
       body: JSON.stringify({ modo: 'livre', mensagens: historico.slice(-8), fontes: fontes })
     }).then(function (r) { return r.json(); }).then(function (d) {
       var txt = (d && d.resposta) || 'Não consegui responder agora. Tente de novo em instantes ou fale com o advogado pelo WhatsApp.';
-      corpo.textContent = txt;
+      corpo.innerHTML = formatar(txt);
       historico.push({ role: 'assistant', content: txt });
     }).catch(function () {
       corpo.textContent = 'Tive um problema de conexão. Tente de novo em instantes ou fale com o advogado pelo WhatsApp.';

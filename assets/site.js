@@ -103,3 +103,8 @@
     window.open('https://wa.me/5508005510109?text='+encodeURIComponent(t),'_blank','noopener');
   });
 })();
+
+/* ===== Assistente virtual (chat com IA) — código em /assets/chat-ia.js ===== */
+(function(){
+  var s=document.createElement('script');s.src='/assets/chat-ia.js';s.defer=true;document.body.appendChild(s);
+})();

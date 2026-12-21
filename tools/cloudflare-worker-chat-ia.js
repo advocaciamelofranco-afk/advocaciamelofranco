@@ -8,6 +8,8 @@
 const ORIGENS_PERMITIDAS = [
   "https://advocaciamelofranco.com.br",
   "https://www.advocaciamelofranco.com.br",
+  "https://ia.advocaciamelofranco.com.br",          // Direito Fácil IA
+  "https://advocaciamelofranco-afk.github.io",
   "http://localhost:5500",   // para testar no computador (Live Server)
   "http://127.0.0.1:5500",
 ];

@@ -3,7 +3,7 @@
    IA: Cloudflare Worker chat-ia, modo "busca" */
 (function () {
   var URL_WORKER = 'https://chat-ia.advocaciamelofranco.workers.dev';
-  var WA = '5508005510109';
+  var WA = '558005510109';
   var MAX_RESULTADOS = 6;
 
   var raiz = document.querySelector('.js-pergunte');

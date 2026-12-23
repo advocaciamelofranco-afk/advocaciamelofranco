@@ -63,7 +63,7 @@
     var ul=res.querySelector('.calc-notas');ul.innerHTML='';
     notas.forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li);});
     var msg='Olá! Usei o verificador de indulto do site.\nPena: '+a+' anos e '+m+' meses\nInício: '+ini.split('-').reverse().join('/')+'\nResultado: '+vered.replace(/<[^>]+>/g,'')+'\nGostaria de uma análise do caso.';
-    res.querySelector('.calc-wa').href='https://wa.me/5508005510109?text='+encodeURIComponent(msg);
+    res.querySelector('.calc-wa').href='https://wa.me/558005510109?text='+encodeURIComponent(msg);
     res.hidden=false;res.scrollIntoView({behavior:'smooth',block:'start'});
     try{gtag('event','verificador_indulto',{resultado:cls});}catch(e){}
   });

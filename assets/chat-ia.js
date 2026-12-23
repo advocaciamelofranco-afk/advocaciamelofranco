@@ -6,7 +6,7 @@
 (function () {
   // ===== CONFIGURAÇÃO (altere só aqui) =====
   var URL_WORKER = "https://chat-ia.advocaciamelofranco.workers.dev"; // endereço do Worker
-  var WHATSAPP = "5508005510109"; // mesmo número usado no botão de WhatsApp do site
+  var WHATSAPP = "558005510109"; // mesmo número usado no botão de WhatsApp do site
   var CONVERSAO_GOOGLE_ADS = "AW-715325398/EM_1CND57eIcENb_i9UC"; // "Clique WhatsApp"
   var COR_PRINCIPAL = "#263a33";  // verde do site
   var COR_DESTAQUE = "#cdb68b";   // dourado do site

@@ -100,7 +100,7 @@
     if(d.get('area'))t+='\nAssunto: '+d.get('area');
     t+='\nCaso: '+msg;
     BFTrack.lead('formulario',normArea(d.get('area'))||AREA);
-    window.open('https://wa.me/5508005510109?text='+encodeURIComponent(t),'_blank','noopener');
+    window.open('https://wa.me/558005510109?text='+encodeURIComponent(t),'_blank','noopener');
   });
 })();
 

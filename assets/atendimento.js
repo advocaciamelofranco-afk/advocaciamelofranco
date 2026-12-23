@@ -2,7 +2,7 @@
    Não emite parecer jurídico. Nenhum dado é armazenado no site: o resumo é enviado pelo próprio visitante via WhatsApp. */
 (function(){
   var raiz=document.querySelector('.js-assist');if(!raiz)return;
-  var WA='5508005510109';
+  var WA='558005510109';
   var P={
     trabalho:{t:'Problema no trabalho',area:'Direito Trabalhista',pag:'/advogado-trabalhista/',
       qs:[{k:'sit',p:'O que aconteceu?',o:['Fui demitido sem justa causa','Fui demitido por justa causa','Pedi demissão','Ainda trabalho e tenho problemas (horas extras, salário, assédio)','Trabalhei sem carteira assinada','Estou grávida ou fui demitida grávida']},

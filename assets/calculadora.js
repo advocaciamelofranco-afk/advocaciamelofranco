@@ -50,7 +50,7 @@
     var ul=res.querySelector('.calc-notas');ul.innerHTML='';
     notas.forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li);});
     var msg='Olá! Usei a calculadora de progressão de regime do site.\nPena: '+dur(total,base)+'\nData-base: '+fmt(base)+'\nFração: '+pct(fr.f)+'\nSemiaberto previsto: '+fmt(d1)+'\nAberto previsto: '+fmt(d2)+'\nGostaria que um advogado conferisse o cálculo.';
-    res.querySelector('.calc-wa').href='https://wa.me/5508005510109?text='+encodeURIComponent(msg);
+    res.querySelector('.calc-wa').href='https://wa.me/558005510109?text='+encodeURIComponent(msg);
     res.hidden=false;res.scrollIntoView({behavior:'smooth',block:'start'});
     try{gtag('event','calculadora_progressao',{fracao:fr.f});}catch(e){}
   });

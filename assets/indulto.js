@@ -1,6 +1,6 @@
 (function(){
-  /* Regras do Decreto 12.790/2025. Atualizar REF e as hipóteses quando sair o decreto de 2026. */
-  var REF=Date.UTC(2025,11,25),REF_TXT='25/12/2025',DEC='Decreto 12.790/2025';
+  /* Regras do Decreto 13.218/2026 (publicado em 23/12/2026). Atualizar REF, DEC e as hipóteses quando sair o decreto de 2027. */
+  var REF=Date.UTC(2026,11,25),REF_TXT='25/12/2026',DEC='Decreto 13.218/2026';
   var f=document.querySelector('.js-indulto');if(!f)return;
   var res=document.querySelector('.calc-res'),erro=f.querySelector('.calc-erro'),DIA=864e5;
   function n(v){v=parseInt(v,10);return isNaN(v)||v<0?0:v;}
@@ -20,8 +20,8 @@
     var metade=idade==='idoso'||filhos||pcd;
     var notas=[],ok=null,vered='',cls='';
     function fim(v,c){vered=v;cls=c;}
-    if(cump<0){fim('O cumprimento começou depois de '+REF_TXT+', a data de referência do '+DEC+'. Pelo decreto atual não há direito; será preciso aguardar o decreto de 2026.','nao');}
-    else if(crime==='impeditivo'){fim('Pelo '+DEC+', esse tipo de crime <strong>não é alcançado pelo indulto nem pela comutação</strong>.','nao');notas.push('Se a pessoa cumpre pena também por um crime comum, o indulto desse crime pode ser declarado depois de cumpridos 2/3 da pena do crime impeditivo.');}
+    if(cump<0){fim('O cumprimento começou depois de '+REF_TXT+', a data de referência do '+DEC+'. Pelo decreto atual não há direito; será preciso aguardar o próximo decreto, que costuma sair no fim do ano.','nao');}
+    else if(crime==='impeditivo'){fim('Pelo '+DEC+', esse tipo de crime (incluindo organização criminosa, milícia e os crimes da Lei Antifacção) <strong>não é alcançado pelo indulto nem pela comutação</strong>.','nao');notas.push('Se a pessoa cumpre pena também por um crime comum, o indulto desse crime pode ser declarado depois de cumpridos 2/3 da pena do crime impeditivo.');}
     else if(crime==='adm'&&anos>4){fim('Pelo '+DEC+', corrupção, peculato, lavagem, licitação e crimes financeiros só são alcançados quando a pena não passa de 4 anos.','nao');}
     else if(d.get('excluido')){fim('Pelo '+DEC+', quem fez colaboração premiada, está no RDD, em presídio de segurança máxima ou lidera facção <strong>não é alcançado</strong>.','nao');notas.push('A exclusão por liderança de facção precisa ser fundamentada em elementos objetivos. Se não houver prova, o pedido pode ser feito.');}
     else if(d.get('falta')){fim('A falta grave reconhecida nos 12 meses anteriores a '+REF_TXT+' <strong>impede o indulto e a comutação</strong> pelo '+DEC+'.','nao');notas.push('Se a falta foi reconhecida sem audiência de justificação ou sem defesa, ela pode ser questionada.');}
@@ -52,8 +52,8 @@
           t+=' <strong>Mas pode ter direito à comutação</strong> (art. 13): perdão de '+(metade?'2/3':'1/5')+' do restante da pena, cerca de '+dur(Math.floor(resto*red))+'.';ok='parcial';cls='talvez';
         }else cls='nao';
         fim(t,cls);
-        notas.push('O decreto de 2026, ainda não publicado, deve usar uma nova data de referência, e a pessoa pode passar a ter direito.');
-        if(!semViol&&anos>4)notas.push('Para crimes com violência, o último decreto só previa indulto comum para penas de até 4 anos, além das hipóteses especiais.');
+        notas.push('Quem completar o tempo depois de 25/12/2026 só poderá ter direito pelo próximo decreto, que costuma sair no fim de cada ano.');
+        if(!semViol&&anos>4)notas.push('Para crimes com violência, o decreto de 2026 só prevê indulto comum para penas de até 4 anos, além das hipóteses especiais.');
       }
       if(d.get('doenca'))notas.unshift('Pela doença ou deficiência informada, pode haver direito ao indulto humanitário (art. 9º, XVI), sem tempo mínimo de pena, desde que comprovada por laudo médico.');
     }
